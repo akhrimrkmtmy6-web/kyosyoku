@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ちょこっと教職</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--tx:#33302b;--sub:#7a746a;--pri:#4f8a7b;--pri2:#e3f0ec;--warn:#c98a3b;--warn2:#fbefdc;--bd:#e8e1d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1b;--card:#2a2825;--tx:#ece7dd;--sub:#a49e92;--pri:#7fbfae;--pri2:#2b3b37;--warn:#e0a85c;--warn2:#3b3225;--bd:#3a3732;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:18px/1.8 "Hiragino Sans","Noto Sans JP",sans-serif;min-height:100vh}
+#app{max-width:560px;margin:0 auto;padding:20px 20px 150px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:20px;margin:0}
+.sub{color:var(--sub);font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:12px 0}
+.stats{display:flex;gap:10px}.stats div{flex:1;text-align:center;border-radius:16px;padding:12px 4px;background:var(--pri2)}
+.stats div.w{background:var(--warn2)}.stats b{display:block;font-size:26px}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.row small{color:var(--sub);font-size:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:16px;padding:16px;width:100%;cursor:pointer;background:var(--pri);color:#fff;font-size:19px}
+.btn.s{background:var(--pri2);color:var(--tx)}.btn.w{background:var(--warn2);color:var(--tx)}
+.back{background:none;border:0;font:inherit;color:var(--pri);padding:8px 0;cursor:pointer}
+.q{font-size:25px;font-weight:700;line-height:1.7;text-align:center;padding:36px 8px}
+.lb{display:inline-block;background:var(--pri2);color:var(--pri);font-weight:700;font-size:14px;line-height:1.4;padding:3px 12px;border-radius:99px;letter-spacing:.04em}
+.q .lb{font-size:15px;margin-bottom:14px}
+.qb{display:block;word-break:keep-all;line-break:strict;overflow-wrap:break-word}
+.q .qb{text-wrap:balance}
+.ql{flex:1;min-width:0;padding-right:10px}.ql .qb{text-wrap:pretty;margin-top:6px;font-weight:400}
+.qh{display:flex;align-items:center;gap:8px}.no{font-size:14px;color:var(--sub);min-width:1.4em}
+.ans{background:var(--pri2);border-radius:14px;padding:14px 16px;font-size:18px;font-weight:400;line-height:1.8}.ans .am{font-size:21px;font-weight:700;line-height:1.6}.ans .ap{font-weight:400;font-size:.8em}.ans .as{margin-top:10px;padding-top:10px;border-top:1px dashed var(--pri)}
+.exp{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:4px 16px;margin:14px 0}.sec{padding:12px 0;border-top:1px solid var(--bd)}.sec:first-child{border-top:0}.sec h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.4;color:var(--pri);margin:0 0 6px}.sec h3 .ic{font-size:18px;line-height:1}.sec p{margin:0;font-size:18px;font-weight:400;line-height:1.85}.sec p.sub{color:var(--sub)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--bd);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar>div{max-width:560px;margin:0 auto;display:flex;gap:10px;margin-top:10px}.bar>div:first-child{margin-top:0}
+.dot{font-size:14px;border-radius:99px;padding:2px 10px;background:var(--pri2)}.dot.w{background:var(--warn2)}
+</style></head><body><div id="app"></div>
+<script>
+const CATS=[
+{id:'ken',n:'日本国憲法'},{id:'kihon',n:'教育基本法'},{id:'gakko',n:'学校教育法'},{id:'chokai',n:'懲戒・出席停止'},{id:'taibatsu',n:'体罰かどうかの判断'},
+{id:'ijime',n:'いじめ防止対策推進法'},{id:'koumu',n:'教育公務員特例法・地方公務員法'},{id:'fukumu',n:'地方公務員の服務(第30〜38条)'},{id:'num',n:'重要な数字・年数・期間'}];
+const D=[];
+// add(カテゴリー, 問題, 答え, 間違えやすい, 意味・覚え方, 関連事項, 根拠)
+const add=(c,q,a,m,h,r,s)=>D.push({id:c+(D.filter(x=>x.c==c).length+1),c,q,a,m,h,r,s});
+add('ken','【条文→内容】日本国憲法 第14条1項が定める原則は?','法の下の平等。人種・信条・性別・社会的身分・門地により、政治的・経済的・社会的関係において差別されない','列挙された差別事由は5つ。「経済的地位」は入っていない(教育基本法4条には入っている)。','「14=平等」。差別されない=全国民が法の上で同じ扱いを受ける、という意味。','教育基本法第4条(教育上の差別禁止)と比べよう。','日本国憲法 第14条1項');
+add('ken','【比較】学問の自由と、教育を受ける権利は、それぞれ何条?','学問の自由:第23条 / 教育を受ける権利:第26条','23と26を入れかえやすい。','学問(23)→教育(26)と、数字の小さい順に並べて覚える。','23条は「学問の自由は、これを保障する。」大学の自治にもつながると考えられている。','日本国憲法 第23条・第26条');
+add('ken','【穴埋め】「すべて国民は、法律の定めるところにより、その（　）に応じて、ひとしく教育を受ける権利を有する。」','能力','「年齢」「資力」など別の語に入れかえた選択肢に注意。','1項=教育を受ける権利、2項=義務教育(保護者の義務・無償)と分ける。','2項:保護者は子女に普通教育を受けさせる義務を負い、義務教育は無償とする。','日本国憲法 第26条1項・2項');
+add('ken','【条文→内容】第27条1項で、国民は勤労について何を有する?','勤労の権利を有し、義務を負う(権利と義務の両方)','「権利だけ」と思いがち。','勤労は「権利でもあり義務でもある」。','国民の三大義務=子女に普通教育を受けさせる義務(26条)・勤労(27条)・納税(30条)。27条2項は勤労条件の基準を法律で定める、3項は児童の酷使禁止。','日本国憲法 第27条');
+add('ken','【穴埋め】「公金その他の公の財産は、…公の（　）に属しない慈善、教育若しくは博愛の事業に対し、これを支出し…てはならない。」','支配(第89条)','「監督」「管理」などに入れかえた選択肢に注意。','89条は財政の章。キーワードは「公の支配」。','私立学校への助成は、「公の支配」に属すると説明され、許されるとされることが多い(解釈には議論がある)。','日本国憲法 第89条');
+add('kihon','【穴埋め】「教育は、（　）の完成を目指し、平和で民主的な国家及び社会の形成者として必要な資質を備えた心身ともに健康な国民の育成を期して行われなければならない。」','人格','「個性の完成」と入れかえる出題に注意。','教育の目的=「人格の完成」+「心身ともに健康な国民の育成」。','第2条は、目的を実現するための「目標」を5つの号で定める。','教育基本法 第1条');
+add('kihon','【穴埋め】第2条3号「正義と責任、（　）、自他の敬愛と協力を重んずる…」','男女の平等','「個人の平等」「人間の平等」などに注意。','2条は全5号。3号=正義と責任・男女の平等・自他の敬愛と協力・公共の精神。','4号=生命・自然・環境の保全、5号=伝統と文化の尊重・我が国と郷土を愛する・他国の尊重と国際社会の平和。','教育基本法 第2条');
+add('kihon','【比較】教育基本法第4条の差別禁止事由で、憲法14条1項にはない事由は?','経済的地位','憲法14条は5つ(人種・信条・性別・社会的身分・門地)。教育基本法4条は「経済的地位」が加わり6つ。','4条=憲法14条+経済的地位。','4条2項:障害のある者への支援。3項:経済的理由で修学が困難な者への奨学。','教育基本法 第4条/日本国憲法 第14条');
+add('kihon','【内容】国・地方公共団体が設置する学校の義務教育で、徴収しないとされているものは?','授業料(第5条4項)','教科書・給食費・学用品までは、この条文に書かれていない。','義務教育=授業料を徴収しない。','教科書の無償は別の法律(義務教育諸学校の教科用図書の無償措置に関する法律)による。憲法26条2項「義務教育は無償」と同じ流れ。','教育基本法 第5条4項');
+add('kihon','【条文番号+穴埋め】教員の条文は第何条?「身分は尊重され、待遇の適正が期せられるとともに、（　）と研修の充実が図られなければならない」','第9条。(　)は「養成」','「採用」と入れかえる出題に注意。','9条1項=教員の責務(研究と修養に励む)、2項=身分の尊重・待遇・養成と研修。','教育公務員特例法21条は「研究と修養に努めなければならない」と、動詞が違う(基本法は「励み」)。','教育基本法 第9条');
+add('gakko','【内容】専修学校や各種学校は、学校教育法第1条の「学校」(一条校)に含まれる?','含まれない。第1条の学校は9種類:幼稚園・小学校・中学校・義務教育学校・高等学校・中等教育学校・特別支援学校・大学・高等専門学校','「専修学校」は名前に「学校」が付くが一条校ではない。','「義務教育学校」「中等教育学校」を落とさないように数える。','専修学校は第124条、各種学校は第134条に定められている。','学校教育法 第1条');
+add('gakko','【内容→条文】子に9年の普通教育を受けさせる義務(就学義務)を負うのは誰?何条?','保護者(子に対して親権を行う者。親権を行う者がないときは未成年後見人)。第16条','子ども本人の義務ではない。','16条=誰が・何年、17条=いつからいつまで。','憲法26条2項、教育基本法5条1項も「保護者の義務」。','学校教育法 第16条');
+add('gakko','【期間】第17条:小学校への就学義務の「始期」と「終期」は?','始期:満6歳に達した日の翌日以後における最初の学年の初め/終期:満12歳に達した日の属する学年の終わり','「6歳の誕生日から」ではない。翌日以後の最初の「学年の初め」。','始期は「6歳の翌日→学年の初め」、終期は「12歳の属する学年の終わり」。','中学校等は、小学校修了の翌日以後の最初の学年の初めから、満15歳に達した日の属する学年の終わりまで(2項)。','学校教育法 第17条');
+add('gakko','【比較】第21条の義務教育の目標は、教育基本法の何条何項の「目的」を実現するためのもの?','教育基本法 第5条第2項','教育基本法2条の「目標」と混同しやすい。','教育基本法5条2項(目的)→学校教育法21条(目標)の流れ。','21条の目標は複数の号で示され、社会的活動の促進、自然体験活動の促進などが含まれる。','学校教育法 第21条');
+add('gakko','【内容】小学校で使用しなければならない教科用図書は?','文部科学大臣の検定を経た教科用図書、または文部科学省が著作の名義を有する教科用図書(第34条)','「教科書は自由に選べる」ではない。ただし、有益適切な教科書以外の教材は使用できる。','教科書=「検定」か「文科省著作」。','中学校は第49条、高等学校は第62条で準用される。','学校教育法 第34条');
+add('ijime','【穴埋め】「いじめ」の定義(第2条1項):「…当該行為の対象となった児童等が（　）を感じているもの」','心身の苦痛','「継続的」「一方的」「強い力関係」などの要件は条文に書かれていない。','定義のカギ=「一定の人的関係」+「心理的・物理的な影響を与える行為」+「心身の苦痛」。','インターネットを通じて行われるものも含まれる。','いじめ防止対策推進法 第2条1項');
+add('ijime','【比較】学校いじめ防止基本方針を「定めるものとする」のは何条?地方公共団体の方針との違いは?','第13条。学校は「定めるものとする」/地方公共団体は第12条で「定めるよう努める」','国=11条、地方=12条、学校=13条の順を取り違えやすい。','11→12→13=国→地方→学校。','学校の基本方針は、国や地方の基本方針を「参酌」して、学校の実情に応じて定める。','いじめ防止対策推進法 第11条〜第13条');
+add('ijime','【内容】学校が置くいじめ防止等の対策のための組織(第22条)の構成員は?','複数の教職員、心理・福祉等に関する専門的な知識を有する者その他の関係者','教職員だけの組織ではない。','教職員+専門家のチーム。','学校は組織を「置くものとする」。','いじめ防止対策推進法 第22条');
+add('ijime','【内容】学校がいじめの通報を受けたとき(第23条2項)、どんな措置をとる?','速やかにいじめの事実の有無を確認する措置を講じ、その結果を学校の設置者に報告する','「確認」で終わりではなく、設置者への報告まで定められている。','通報→事実確認→設置者へ報告。','23条1項:教職員等や保護者は、相談を受けていじめの事実があると思われるとき、学校への通報などの措置をとる。','いじめ防止対策推進法 第23条');
+add('ijime','【内容】第28条の「重大事態」の2つの類型は?','①生命・心身・財産に重大な被害が生じた疑い ②相当の期間学校を欠席することを余儀なくされている疑い','条文に「30日」とは書かれていない。条文は「相当の期間」。','どちらも「疑い」の段階で調査を始める。','「年間30日」は法律ではなく国の基本方針(ガイドライン)に示された目安(→数字の問題で確認)。','いじめ防止対策推進法 第28条1項');
+add('koumu','【内容】教育公務員特例法:教員が授業に支障のない範囲で勤務場所を離れて研修を行うには、誰の承認が必要?','本属長の承認(第22条2項)','「教育委員会の承認」と思いがち。','21条=研修の努力義務、22条=研修の機会。','21条1項「絶えず研究と修養に努めなければならない」。','教育公務員特例法 第21条・第22条');
+add('koumu','【内容+期間】初任者研修を実施するのは誰で、期間は?','任命権者(都道府県教育委員会など)が、採用の日から1年間実施する(第23条)','研修を受ける側が実施する、と間違えない。','初任者=採用1年目。','法定研修は、初任者研修(23条)と中堅教諭等資質向上研修(24条)の2つ。','教育公務員特例法 第23条');
+add('koumu','【内容→条文】「十年経験者研修」が改められた、現在の法定研修の名称と条文は?','中堅教諭等資質向上研修(第24条)','名称に「10年」が入らなくなっている。','初任者研修(23条)の次が24条。','初任者研修と並ぶ、教育公務員特例法上の法定研修。','教育公務員特例法 第24条');
+add('koumu','【内容】地方公務員法:職務専念義務は何条?どんな場合に免除される?','第35条。法律または条例に特別の定めがある場合','勝手な理由では免除されない。','35条=勤務時間と注意力のすべてを職責遂行のために用いる。','服務の根本基準(30条)=全体の奉仕者として公共の利益のために勤務し、全力を挙げて職務に専念する。','地方公務員法 第30条・第35条');
+add('koumu','【比較】信用失墜行為の禁止と、秘密を守る義務は何条?退職後も続くのはどちら?','信用失墜行為の禁止:第33条/秘密を守る義務:第34条。退職後も続くのは秘密を守る義務','信用失墜行為は職の信用を傷つける行為の禁止で、勤務時間外の行為にも及ぶ。','33→34の順に並べて覚える。','34条は「その職を退いた後も、また、同様とする」。','地方公務員法 第33条・第34条');
+add('num','【年数】義務教育は何年?根拠は?','9年(小学校6年+中学校3年)。学校教育法第16条「9年の普通教育」','教育基本法5条には年数は書かれていない。','6+3=9。','義務教育学校の修業年限も9年(第76条)。','学校教育法 第16条・第76条');
+add('num','【年数】小学校・中学校の修業年限は?','小学校6年(第32条)、中学校3年(第47条)','','小学6+中学3。','中等教育学校は6年(第65条)。','学校教育法 第32条・第47条・第65条');
+add('num','【数字】いじめ重大事態で「相当の期間の欠席」の目安とされる日数は?','年間30日(国の基本方針に示された目安。法律の条文には書かれていない)','「30日は法律の定め」とする選択肢に注意。30日未満でも疑いがあれば重大事態として扱うことがある。','法律=「相当の期間」/基本方針=「年間30日」。','条文は第28条1項2号。','いじめ防止対策推進法 第28条/国のいじめ防止基本方針');
+add('num','【期間】学校の学年は、いつ始まっていつ終わる?','4月1日に始まり、翌年3月31日に終わる','学校教育法の本文ではなく、施行規則に定められている。','年度と同じ。','小学校の学年について定める条文。中学校等にも準用される。','学校教育法施行規則 第59条');
+add('num','【比較】条件付採用の期間は、教員(教諭等)と一般の地方公務員でそれぞれ何?','教員:1年(教育公務員特例法第12条)/一般の地方公務員:原則6月。人事委員会規則等(人事委員会を置かない団体は地方公共団体の規則)で定めるところにより、1年を超えない範囲内で延長できる場合がある(地方公務員法第22条)','一般の地方公務員は原則6か月だが、延長制度がある。教員は教育公務員特例法により、最初から1年間。','教員=1年/一般=原則6か月(延長しても1年が上限)と整理する。','初任者研修(採用から1年間)と期間は同じ。','教育公務員特例法 第12条/地方公務員法 第22条');
+add('chokai','【内容】学校教育法第11条:校長・教員が児童生徒に加えることができないものは?','体罰。懲戒は、教育上必要があると認めるときに、文部科学大臣の定めるところにより加えることができる','懲戒そのものが禁止されているわけではない。「懲戒はOK、体罰はNG」。','懲戒=教育上の目的で行う制裁。体罰は、この条文のただし書きで明確に禁止されている。','「文部科学大臣の定めるところ」を具体化したのが、学校教育法施行規則第26条。','学校教育法 第11条');
+add('chokai','【内容】退学・停学・訓告の処分を行うのは誰?','校長(第26条2項)','教員が行えるわけではない。','「処分は校長」。注意・叱責など法的効果を伴わない懲戒(事実行為としての懲戒)とは区別される。','懲戒を加えるときは、児童等の心身の発達に応じるなど教育上必要な配慮をする(1項)。','学校教育法施行規則 第26条1項・2項');
+add('chokai','【比較】学齢児童・学齢生徒に対して行えない懲戒処分は?','停学(学齢児童生徒には行えない)。退学は、公立の小・中学校、義務教育学校、特別支援学校に在学する学齢児童生徒には行えない','「公立の義務教育は退学・停学ともNG」とだけ覚えない。停学は学齢児童生徒に不可、退学は公立の義務教育段階等で不可。','停学=学齢児童生徒には不可/退学=公立の義務教育段階等は不可、と2つに分ける。','訓告は学齢児童生徒にも行える。','学校教育法施行規則 第26条3項・4項');
+add('chokai','【比較】出席停止を命じるのは、学校教育法第35条と学校保健安全法第19条でそれぞれ誰?','学校教育法35条:市町村教育委員会が保護者に命じる(性行不良で他の児童の教育に妨げがある場合)/学校保健安全法19条:校長が感染症の場合に出席を停止させる','どちらも「出席停止」だが、主体も目的も違う。35条の出席停止は懲戒ではない。','35条=性行不良→教育委員会/19条=感染症→校長。','35条は小学校の規定で、中学校は第49条で準用される。','学校教育法 第35条/学校保健安全法 第19条');
+add('chokai','【手続き】学校教育法第35条の出席停止を命じるとき、市町村教育委員会がしなければならないことは?','市町村教育委員会が、①あらかじめ保護者の意見を聴取する ②理由及び期間を記載した文書を交付する ③出席停止期間中の学習に対する支援など、必要な教育上の措置を講ずる','学校(校長)ではなく、市町村教育委員会が行う手続き。口頭だけで命じてよいわけではなく、文書の交付が必要。','命令の前=保護者の意見を聴く/命令のとき=理由と期間を書いた文書/期間中=学習支援。','出席停止の対象となる行為は4つ(他の児童への傷害等/職員への傷害等/施設設備の損壊/授業等の妨害)。','学校教育法 第35条2項・3項');
+add('fukumu','【穴埋め】「すべて職員は、（　）として公共の利益のために勤務し、且つ、職務の遂行に当つては、全力を挙げてこれに専念しなければならない。」','全体の奉仕者(服務の根本基準・第30条)','「国民の奉仕者」と入れかえる出題に注意。','30条=服務の根本基準。「全体の奉仕者」を丸ごと覚える。','憲法第15条2項「すべて公務員は、全体の奉仕者であつて、一部の奉仕者ではない。」','地方公務員法 第30条');
+add('fukumu','【内容】服務の宣誓(第31条)は、何の定めるところにより行う?','条例','「規則」「任命権者の命令」ではなく条例。','31条=服務の宣誓。条例の定めるところにより、宣誓しなければならない。','30条(根本基準)→31条(宣誓)→32条(命令に従う義務)の順。','地方公務員法 第31条');
+add('fukumu','【内容】第32条で職員が従うべきものは?','法令、条例、地方公共団体の規則及び地方公共団体の機関の定める規程、並びに上司の職務上の命令','「上司の命令」ではなく「職務上の命令」。','32条=法令等+上司の職務上の命令に忠実に従う。','33条=信用失墜行為の禁止、34条=秘密を守る義務、35条=職務専念義務。','地方公務員法 第32条');
+add('fukumu','【比較】公立学校の教員の政治的行為の制限は、地方公務員法第36条と教育公務員特例法第18条のどちらによる?','教育公務員特例法第18条により、当分の間、国家公務員の例による(地方公務員法第36条の規定にかかわらず)','一般の地方公務員より、教員の制限は広い。地公法36条をそのまま当てはめるのではない。','教員=教特法18条→国家公務員の例。','教育基本法第14条2項は、学校が特定の政党を支持・反対する政治教育などをしてはならないと定める。','教育公務員特例法 第18条/地方公務員法 第36条');
+add('fukumu','【比較】争議行為等の禁止と、営利企業等の従事制限は何条?許可が必要なのはどちら?','争議行為等の禁止:第37条/営利企業等の従事制限:第38条(任命権者の許可を受けた場合は可)','争議行為(同盟罷業・怠業など)は許可で認められるものではない。','37=争議はダメ、38=許可があれば可。','教員の兼職・兼業は、教育公務員特例法第17条に特例がある。','地方公務員法 第37条・第38条');
+add('taibatsu','【判断基準】体罰に当たるかどうかは、何を基準に判断する?','児童生徒の年齢・健康・心身の発達状況、行為が行われた場所的・時間的環境、懲戒の態様などの諸条件を総合的に考え、個々の事案ごとに客観的に判断する','教員の「指導のつもり」や、児童生徒・保護者の受け止めだけでは決まらない。','「諸条件を総合的に・事案ごとに・客観的に」の3点。','この基準は、法律の条文ではなく、文部科学省の通知に示された考え方。','体罰の禁止及び児童生徒理解に基づく指導の徹底について(通知)(平成25年3月13日)');
+add('taibatsu','【判断ポイント】懲戒が「体罰」に当たると判断されるのは、懲戒の内容がどのような性質のものと判断された場合?','身体的性質のもの。①身体に対する侵害を内容とするもの(殴る、蹴る等) ②児童生徒に肉体的苦痛を与えるようなもの(正座・直立等特定の姿勢を長時間にわたって保持させる等)','「殴る・蹴る」だけが体罰ではない。「肉体的苦痛を与えること」も判断のポイント。','ポイントは「身体に対する侵害」と「肉体的苦痛」の2つ。判断は行為の名前だけで決まらず、児童生徒の年齢・健康・心身の発達状況や、場所的・時間的環境などの諸条件を総合して、事案ごとに行う。','参考事例では、別室指導で給食の時間を含め長く留め置き、一切室外に出ることを許さない行為が、肉体的苦痛を与える例として示されている。','同通知 2(2)/別紙(参考事例)');
+add('taibatsu','長時間、児童に正座や直立をさせ、肉体的苦痛を与える行為は体罰に当たる?','体罰に当たると考えられる','「起立させる」こと自体は通常認められる懲戒の例だが、長時間にわたり肉体的苦痛を与える場合は体罰になる。','児童に肉体的苦痛を与える行為は、体罰に該当する可能性がある。体罰の判断では、行為の内容や児童の状況などを踏まえることが重要。','認められる懲戒の例:放課後等に教室に残留させる、授業中に教室内で起立させる、学習課題や清掃活動を課す、学校当番を多く割り当てる。','体罰の禁止及び児童生徒理解に基づく指導の徹底について(通知)2(2)/別紙(参考事例)');
+add('taibatsu','【比較】放課後に児童を教室に残留させる行為は、①トイレに行きたいと訴えても一切室外に出さない場合 ②そうでない場合、それぞれどう判断される?','①体罰(肉体的苦痛を与えるもの) ②通常、認められる懲戒(肉体的苦痛を伴わないものに限る)','「教室に残す=懲戒としてOK」と丸ごと覚えると、①を見落とす。','同じ「残留」でも、トイレなどを認めず肉体的苦痛を与えるかどうかで分かれる。','授業中に教室内で起立させることも、肉体的苦痛を伴わない範囲なら認められる懲戒の例。','同通知 別紙(参考事例)(1)・(2)');
+add('taibatsu','【事例】他の児童を押さえつけて殴っている児童の両肩をつかんで引き離した。体罰?','体罰ではなく、正当行為にあたる(他の児童生徒への暴力を制止するためにやむを得ずした有形力の行使)','「体に触れる=すべて体罰」ではない。ただし、制止や危険回避に必要な範囲に限られる。','正当な行為=①教員等への暴力に対する防衛 ②他の児童生徒への暴力の制止・危険回避。','下校しようとする生徒の腕を引いたところ振り払われたため、頭を平手で叩くのは、体罰の例とされている。','同通知 別紙(参考事例)(3)');
+const KEY='chokotto-v1';let prog={};
+try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+let viewed={};try{viewed=JSON.parse(localStorage.getItem('chokotto-viewed')||'{}')}catch(e){}
+const saveV=()=>{try{localStorage.setItem('chokotto-viewed',JSON.stringify(viewed))}catch(e){}};
+let seen=false;try{seen=!!localStorage.getItem('chokotto-seen')}catch(e){}
+const markSeen=()=>{seen=true;try{localStorage.setItem('chokotto-seen','1')}catch(e){}};
+let S={v:seen?'home':'guide',cat:null,list:[],i:0,shown:false};
+const app=document.getElementById('app');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const OKS=['いい調子！','ばっちり！','少しずつ身についているよ。','その調子で覚えていこう！','いいね！一つずつ積み重ねていこう。'];
+const NGS=['大丈夫！ここで確認できてよかったね。','一度で覚えられなくても大丈夫。','また一緒に確認しよう！','間違えた問題は、次に覚えるチャンス！','少しずつ覚えていこう。'];
+const DOK=n=>[n+'問クリア！今日も一歩前進だね。','お疲れさま！少しずつ積み重ねていこう。','今日の勉強はここまででも十分！','忙しい中で取り組めたことが素晴らしいよ。','今日も取り組めたね！その積み重ねが大切だよ。'];
+const DAG=['覚えられなかった問題は、また一緒に復習しよう。','一度で全部覚えなくても大丈夫。また挑戦しよう！','お疲れさま！少しずつ積み重ねていこう。','今日の勉強はここまででも十分！','忙しい中で取り組めたことが素晴らしいよ。','今日も取り組めたね！その積み重ねが大切だよ。'];
+const DNE=['お疲れさま！少しずつ積み重ねていこう。','今日の勉強はここまででも十分！','忙しい中で取り組めたことが素晴らしいよ。','今日も取り組めたね！その積み重ねが大切だよ。'];
+const fm=t=>t.replace(/。(?![」』)）]|$)/g,'。<br>');
+const fa=t=>fm(t).replace(/ (?=[②③④])/g,'<br>').replace(/\s*\/\s*/g,'<br>');
+const HI=/[\u3040-\u309f]/,CL=/[。、，．？！?!」』）)]/,OP=/[「『（(]/,PN=/[。、，．？！?!」』）)\s]/;
+const EN=['ければ','れば','ので','ために','として','について','により','とともに','ながら','から','まで','より'],PA=/[はがをにでとのもへやか]/,BF=['により','によって','として','について','とともに','ながら','ために','もの','こと'];
+function phr(t){const a=[...t],n=a.length,rem=new Array(n+1).fill(0);for(let i=n-1;i>=0;i--)rem[i]=rem[i+1]+(/\s/.test(a[i])?0:1);
+ let o='';for(let i=0;i<n;i++){const p=a[i-1],c=a[i];
+  if(i>0&&c!==' '&&p!==' '&&!CL.test(c)&&!/[ー・]/.test(c)){
+   if(HI.test(c)&&/[」』）)…]/.test(p))o+='\u2060';
+   else if(rem[i]>=3){const pre=a.slice(0,i).join(''),post=a.slice(i).join('');
+    const b=((HI.test(p)||/[」』）)]/.test(p))&&!HI.test(c))||/[、。]/.test(p)||(OP.test(c)&&!OP.test(p))
+     ||(HI.test(p)&&HI.test(c)&&!PA.test(c)&&EN.some(e=>pre.endsWith(e)))
+     ||(HI.test(p)&&PA.test(p)&&i>1&&!HI.test(a[i-2])&&HI.test(c)&&!PA.test(c))
+     ||(HI.test(p)&&HI.test(c)&&BF.some(e=>post.startsWith(e)))
+     ||(c==='第'&&/[\u4e00-\u9fff]/.test(p)&&/[0-9何]/.test(a[i+1]||''));
+    if(b)o+='<wbr>'}}
+  o+=c}
+ return o}
+const qParts=q=>{const m=q.match(/^(【[^】]+】)\s*([\s\S]*)$/);return m?{lb:m[1],body:m[2]}:{lb:'',body:q}};
+const qHTML=q=>{const r=qParts(q);return (r.lb?'<span class="lb">'+r.lb+'</span>':'')+'<span class="qb">'+phr(r.body)+'</span>'};
+const qItem=(q,n)=>{const r=qParts(q);return '<span class="ql"><span class="qh"><span class="no">'+n+'</span>'+(r.lb?'<span class="lb">'+r.lb+'</span>':'')+'</span><span class="qb">'+phr(r.body)+'</span></span>'};
+const wrapP=t=>t.replace(/\([^()]*\)/g,m=>'<span class="ap">'+m+'</span>');
+function ansHTML(a){let d=0,cut=-1;for(let i=0;i<a.length;i++){const c=a[i];if(c==='(')d++;else if(c===')')d--;else if(c==='。'&&d===0){cut=i;break}}
+ const main=cut<0?a:a.slice(0,cut+1),rest=cut<0?'':a.slice(cut+1);
+ return '<div class="am">'+wrapP(fa(main))+'</div>'+(rest?'<div class="as">'+fa(rest)+'</div>':'')}
+function tidy(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>(n.nodeType===3||n.nodeName==='BR')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ const lines=[[]];let n;while((n=w.nextNode())){if(n.nodeType===1)lines.push([]);else lines[lines.length-1].push(n)}
+ const P=/[。、．，）」』)」・\s]/;
+ lines.forEach(L=>{let need=4;for(let i=L.length-1;i>=0&&need>0;i--){const t=L[i],v=t.nodeValue;let k=0;for(let j=v.length-1;j>=0&&need>0;j--){k++;if(!P.test(v[j]))need--}
+  if(k===0)continue;if(k>=v.length&&i>0&&need>0){const sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=v;t.replaceWith(sp);continue}
+  if(v.slice(0,v.length-k).trim()===''&&need>0&&i>0){const sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=v;t.replaceWith(sp);continue}
+  const sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=v.slice(v.length-k);t.nodeValue=v.slice(0,v.length-k);t.after(sp)}})}
+const pad=()=>{if(!document.querySelector)return;const b=document.querySelector('.bar');app.style.paddingBottom=b?(b.offsetHeight+24)+'px':''};
+function render(){render0();if(S.v==='q'&&app.querySelectorAll&&typeof NodeFilter!=='undefined')app.querySelectorAll('.am,.as,.sec p').forEach(tidy);pad()}
+if(typeof addEventListener!=='undefined')addEventListener('resize',pad);
+const fq=t=>t.replace(/^(【[^】]+】)/,'$1<br>');
+const solved=l=>l.filter(x=>viewed[x.id]||prog[x.id]).length;const cnt=(l,t)=>l.filter(x=>prog[x.id]===t).length;
+const go=o=>{Object.assign(S,o);render();scrollTo(0,0)};
+function render0(){
+ const all=D, ok=cnt(all,'ok'), ag=cnt(all,'again');
+ if(S.v==='guide'){
+  const L=t=>`<span style="display:block;white-space:nowrap">${t}</span>`;
+  const row=(i,t)=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;line-height:1.7"><span style="flex:0 0 26px;text-align:center">${i}</span><span>${t}</span></div>`;
+  app.innerHTML=`${seen?`<button class="back" onclick="go({v:'home'})">‹ ホーム</button>`:''}
+  <div style="text-align:center;margin:20px 0 8px"><div style="font-size:48px">📚</div><h1>すきま時間に、5問だけ。</h1><p class="sub" style="font-size:clamp(14px,4.4vw,17px);line-height:1.8">${L('教員採用試験で覚えておきたい')}${L('教職教養を、ちょこっと確認しよう。')}</p></div>
+  <div class="card" style="padding:16px 14px;font-size:clamp(13px,4.2vw,17px)"><div style="font-size:17px;font-weight:700;color:var(--pri);margin-bottom:6px">使い方</div>${row('①',L('好きなカテゴリーを選ぶ 📁'))}${row('②',L('カードをタップして')+L('答えを確認する 👆'))}${row('③',L('「覚えた！」か')+L('「もう一度復習」を選ぶ ✅'))}${row('④',L('苦手な問題をくり返し復習する 🔁'))}</div>
+  <div class="card" style="background:var(--pri2);text-align:center;border-color:transparent;padding:22px 14px;line-height:2"><b style="display:block;white-space:nowrap">全部やらなくても大丈夫。</b><span style="display:block;white-space:nowrap">今日は1問だけでもOK！</span><span class="sub" style="display:block;white-space:nowrap;font-size:clamp(12px,4vw,15px)">自分のペースで、少しずつ覚えていこう。</span></div>
+  <div class="bar"><div><button class="btn" onclick="markSeen();go({v:'home'})">カテゴリーを選ぶ</button></div></div>`;return}
+ if(S.v==='done'){const c=CATS.find(x=>x.id===S.cat),l=D.filter(x=>x.c===c.id),n=solved(l),k=cnt(l,'ok'),g=cnt(l,'again'),f=k===l.length,msg=pick(f?DOK(l.length):g>0?DAG:DNE);app.innerHTML=`<div class="card" style="text-align:center;margin-top:40px"><div style="font-size:56px">${f?'🎉':'👏'}</div><h2>${f?'カテゴリー達成！':'おつかれさま！'}</h2><p style="font-size:16px">${msg}</p><p>${c.n}<br>解いた ${n} ・ 覚えた ${k} ・ 復習 ${g} / ${l.length}問</p>${f?'':'<p class="sub">すべて「覚えた！」にするとカテゴリー達成です。</p>'}</div><button class="btn" onclick="go({v:'home'})">ホームへ</button><div style="height:10px"></div><button class="btn s" onclick="go({v:'cat'})">問題一覧へ</button>`;return}
+ if(S.v==='home'){
+  app.innerHTML=`<h1>📚 ちょこっと教職</h1><p class="sub">教員採用試験対策 暗記単語帳<br>1カテゴリー5問、ちょこっとずつ。</p><button class="back" onclick="go({v:'guide'})">❓ 使い方を見る</button>
+  <div class="stats"><div>解いた<b>${solved(D)}</b>/${D.length}問</div><div>覚えた<b>${ok}</b>問</div><div class="w">復習<b>${ag}</b>問</div></div><div style="position:relative;height:10px;border-radius:9px;background:var(--pri2);margin:12px 0 4px;overflow:hidden"><div style="position:absolute;left:0;top:0;height:100%;width:${solved(D)/D.length*100}%;background:var(--pri);opacity:.35"></div><div style="position:absolute;left:0;top:0;height:100%;width:${ok/D.length*100}%;background:var(--pri)"></div></div><p class="sub" style="font-size:13px;margin:0 0 8px"><span style="display:block;white-space:nowrap">濃い色＝覚えた</span><span style="display:block;white-space:nowrap">うす色＝解いた（未暗記を含む）</span></p>
+  ${ag?`<div class="card" style="padding:12px"><button class="btn w" onclick="start('review')">🔁 復習する(${ag}問)</button></div>`:''}
+  <h2 style="margin-top:20px">カテゴリー</h2><div class="card" style="background:var(--pri2);border-color:transparent;font-size:clamp(14px,4.2vw,16px);line-height:1.8"><b style="display:block;white-space:nowrap">どのカテゴリーから始めてもOK！</b><div style="margin-top:10px"><span style="display:block;white-space:nowrap">気になるところ、</span><span style="display:block;white-space:nowrap">苦手なところから始めよう。</span></div><div style="margin-top:10px"><span style="display:block;white-space:nowrap">順番は自由！</span></div><div style="margin-top:10px"><span style="display:block;white-space:nowrap">まずは5問、</span><span style="display:block;white-space:nowrap">自分のペースで進めてみよう。</span></div></div>`+CATS.map(c=>{const l=D.filter(x=>x.c===c.id);return `<div class="card" style="padding:0"><button class="row card" style="margin:0;border:0" onclick="go({v:'cat',cat:'${c.id}'})"><span>${c.n}<br><small>${cnt(l,'ok')===l.length?'✅ 達成　':''}解いた ${solved(l)} ・ 覚えた ${cnt(l,'ok')} ・ 復習 ${cnt(l,'again')} / ${l.length}問</small></span><span>›</span></button></div>`}).join('')+
+  `<p class="sub" style="font-size:clamp(12px,3.9vw,15px)"><span style="display:block;white-space:nowrap">条文・数字は、最新の法令・公的資料で</span><span style="display:block;white-space:nowrap">確認してください。</span></p>`;
+ }else if(S.v==='cat'){
+  const c=CATS.find(x=>x.id===S.cat),l=D.filter(x=>x.c===c.id);
+  app.innerHTML=`<button class="back" onclick="go({v:'home'})">‹ ホーム</button><h2>${c.n}</h2><p class="sub">解いた ${solved(l)}/${l.length}問 ・ 覚えた ${cnt(l,'ok')} ・ 復習 ${cnt(l,'again')}</p>
+  <button class="btn" onclick="start('${c.id}')">最初から順番に解く</button>`+l.map((x,n)=>`<button class="row card" onclick="start('${c.id}',${n})">${qItem(x.q,n+1)}<span class="dot ${prog[x.id]==='again'?'w':''}">${prog[x.id]==='ok'?'✓':prog[x.id]==='again'?'復習':(viewed[x.id]?'見た':'未')}</span></button>`).join('');
+ }else{
+  const x=S.list[S.i],cn=CATS.find(c=>c.id===x.c).n;
+  app.innerHTML=`<button class="back" onclick="go({v:'${S.cat==='review'?'home':'cat'}'})">‹ もどる</button> <span class="sub">${S.i+1}/${S.list.length}・${cn}</span>
+  ${S.cheer&&!S.shown?`<div class="sub" style="text-align:center;font-size:14px;margin-top:4px">${S.cheer}</div>`:''}<div class="q" ${S.shown?'':'onclick="view()" style="cursor:pointer"'}>${qHTML(x.q)}</div>
+  ${S.shown?`<div class="ans">${ansHTML(x.a)}</div>
+  <div class="exp"><div class="sec"><h3><span class="ic">⚠️</span>間違えやすいポイント</h3><p>${fm(x.m)}</p></div>
+  <div class="sec"><h3><span class="ic">💡</span>意味・覚え方</h3><p>${fa(x.h)}</p></div>
+  ${x.r?`<div class="sec"><h3><span class="ic">🔗</span>関連事項</h3><p>${fm(x.r)}</p></div>`:''}
+  <div class="sec"><h3><span class="ic">📖</span>根拠</h3><p class="sub">${fa(x.s)}</p></div></div>`:''}
+  <div class="bar">${S.shown?`<div><button class="btn w" onclick="mark('again')">もう一度復習</button><button class="btn" onclick="mark('ok')">覚えた！</button></div>`:`<button class="btn" onclick="view()">答えを見る</button>`}
+  <div><button class="btn s" onclick="mv(-1)" ${S.i?'':'disabled style="opacity:.4"'}>‹ 前の問題</button><button class="btn s" onclick="mv(1)">次の問題 ›</button></div></div>`;
+ }
+}
+function start(c,n=0){
+ const l=c==='review'?D.filter(x=>prog[x.id]==='again'):D.filter(x=>x.c===c);
+ if(!l.length)return;go({v:'q',cat:c,list:l,i:n,shown:false});
+}
+function mv(d,c){const n=S.i+d;if(n<0)return;if(n>=S.list.length)return go({v:S.cat==='review'?'home':'done',cheer:null});go({i:n,shown:false,cheer:c||null})}
+function view(){viewed[S.list[S.i].id]=1;saveV();go({shown:true})}
+function mark(t){const x=S.list[S.i],l=D.filter(y=>y.c===x.c),was=cnt(l,'ok')===l.length;prog[x.id]=t;viewed[x.id]=1;save();saveV();if(S.cat!=='review'&&!was&&cnt(l,'ok')===l.length)return go({v:'done',shown:false,cheer:null});mv(1,pick(t==='ok'?OKS:NGS))}
+render();
+</script></body></html>
